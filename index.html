@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="fi">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#d2d2d2">
+    <title>Kuvavisa</title>
+    <link rel="stylesheet" href="style.css">
+  </head>
+  <body>
+    <main class="app-shell">
+      <section class="welcome-screen" id="welcome-screen" aria-labelledby="welcome-title">
+        <article class="newspaper" aria-label="Joulun kuvavisan etusivu">
+          <header class="newspaper-header">
+            <div class="newspaper-meta">
+              <span>Jouluaaton erikoisnumero</span>
+              <span>Helsinki · 24. joulukuuta</span>
+            </div>
+            <div class="newspaper-masthead">
+              <span class="santa-hat" aria-hidden="true">
+                <span class="santa-hat-cone"></span>
+                <span class="santa-hat-trim"></span>
+                <span class="santa-hat-pom"></span>
+              </span>
+              <h1 class="newspaper-name" id="welcome-title">Hyvää joulua!</h1>
+            </div>
+          </header>
+          <div class="newspaper-story">
+            <h2 class="newspaper-headline">Tunnistatko<br>Helsingin kadut?</h2>
+            <div class="newspaper-illustration" aria-hidden="true">
+              <span class="city-building city-building-left"></span>
+              <span class="city-building city-building-center"></span>
+              <span class="city-building city-building-right"></span>
+              <span class="city-street"></span>
+              <span class="newspaper-caption">KATUNÄKYMIÄ · HELSINKI</span>
+            </div>
+            <div class="newspaper-summary">
+              <p class="welcome-copy">Tunnista Helsingin kadut kuvista.</p>
+              <p class="newspaper-note"><strong>3 sydäntä.</strong><br>Käytä ne viisaasti.</p>
+            </div>
+            <div class="newspaper-footer">
+              <p class="welcome-hint">Swag</p>
+              <button class="welcome-button" id="welcome-start" type="button">
+                Aloita kuvavisa <span aria-hidden="true">→</span>
+              </button>
+            </div>
+          </div>
+        </article>
+      </section>
+
+      <div id="game-screen" hidden>
+        <article class="newspaper game-newspaper" aria-label="Katujen Sanomat, kuvavisa">
+          <section class="game-paper-content" id="play-view">
+            <div class="game-title">
+              <div>
+                <h1 class="newspaper-headline game-headline">Mikä katu on kuvassa?</h1>
+              </div>
+            </div>
+            <div class="quiz-card">
+              <div class="reaction-effects" id="reaction-effects" aria-hidden="true"></div>
+              <div class="quiz-topline">
+                <span class="progress-label" id="progress-label">Valmiina kun olet</span>
+                <div class="quiz-status">
+                  <span class="hearts-label" id="hearts-label" role="img" aria-label="3 sydäntä jäljellä">❤️❤️❤️</span>
+                  <span class="score-pill" id="score-pill"><span aria-hidden="true">★</span> <span id="score-label">0 oikein</span></span>
+                </div>
+              </div>
+              <div class="empty-state" id="empty-state">
+                <div class="empty-illustration" aria-hidden="true">
+                  <span class="sun">✦</span><span class="picture-frame">▧</span><span class="sparkle">✧</span>
+                </div>
+              </div>
+              <div class="question-state" id="question-state" hidden>
+                <div class="photo-wrap"><img class="quiz-photo" id="quiz-photo" alt="Kysymys"></div>
+                <form class="answer-form" id="answer-form">
+                  <label for="answer-input">Vastauksesi</label>
+                  <div class="answer-row">
+                    <input id="answer-input" name="answer" type="text" placeholder="Kirjoita vastauksesi..." autocomplete="off" required>
+                    <button class="button button-primary" id="check-button" type="submit">Lukitse vastaus</button>
+                    <button class="button button-primary" id="next-button" type="button" hidden><span id="next-button-label">Seuraava kysymys</span> <span aria-hidden="true">→</span></button>
+                  </div>
+                </form>
+                <p class="feedback" id="feedback" aria-live="polite"></p>
+              </div>
+              <div class="finished-state" id="finished-state" hidden>
+                <div class="finish-icon" aria-hidden="true">🎉</div>
+                <h2>Voitit!</h2>
+                <p class="finish-score" id="finish-score"></p>
+                <button class="button button-primary" id="again-button" type="button">Pelaa uudelleen <span aria-hidden="true">↻</span></button>
+              </div>
+              <div class="finished-state lost-state" id="lost-state" hidden>
+                <div class="finish-icon lost-icon" aria-hidden="true">☹</div>
+                <h2>Hävisit!</h2>
+                <p class="finish-score" id="lost-message"></p>
+                <button class="button button-primary" id="lost-again-button" type="button">Yritä uudelleen <span aria-hidden="true">↻</span></button>
+              </div>
+            </div>
+          </section>
+        </article>
+      </div>
+    </main>
+    <script src="questions.js"></script>
+    <script src="app.js"></script>
+  </body>
+</html>
